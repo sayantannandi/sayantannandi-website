@@ -124,6 +124,23 @@ main :is(.when, .date, .tax-note, .dayfoot small, .hero-quote figcaption small, 
 .live-footer button {background:none;border:0;color:var(--blue);text-decoration:underline;padding:.35rem 0}
 dialog h2 {font-size:var(--type-subheading);margin:.55rem 0}
 dialog .btn {margin-top:.75rem}
+
+.next-bootcamp {background:var(--tint)}
+.next-bootcamp h2 {font:400 var(--type-heading)/1.1 var(--serif);margin:0 0 1.5rem;color:var(--ink)}
+.next-options {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem)}
+.next-options h3 {margin:0 0 .5rem}
+.next-options p {margin:.4rem 0 1rem}
+.next-options label[for] {display:block;font-weight:650;margin-bottom:.4rem}
+.next-input {display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch}
+.next-input input {flex:1 1 14rem;min-width:0;padding:.8rem 1rem;border:1px solid #8997ab;border-radius:5px;color:var(--ink);background:white;font:inherit}
+.next-input button {margin:0}
+.next-options .next-call {color:var(--accent);font-weight:700;text-underline-offset:.2em;display:inline-block;padding:.35rem 0}
+.next-options [role=status]:empty {display:none}
+.next-options [role=status] {font-weight:650}
+.class-lead {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;margin-top:1.3rem}
+.class-lead img {display:block;width:100%;height:auto;border-radius:.5rem}
+@media(max-width:760px){.next-options,.class-lead{grid-template-columns:minmax(0,1fr)}.next-options{gap:1.5rem}.class-lead{gap:1rem}}
+@media(max-width:480px){.next-input{display:grid;grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="#main">Step Up<span>.</span></a><nav aria-label="Primary"><a href="#instructor">Meet Sayantan</a><a href="#offer">The bootcamp</a><a href="#faq">FAQs</a></nav><a class="navbtn booking-link" href="https://rzp.io/rzp/01IaM7gU" target="_blank" rel="noopener">Save my seat for ₹1,999/-</a></div></header>
@@ -169,7 +186,30 @@ dialog .btn {margin-top:.75rem}
 <details><summary>What if I miss an evening?</summary><p>The exercises build on one another. If you need a recording or make-up session, check availability with <a href="mailto:hello@sayantannandi.com">Sayantan</a> before booking. The refund guarantee requires attendance at all three live evenings.</p></details>
 <details><summary>Will this put me in my company’s top 1%?</summary><p>Your employer decides how it identifies high-potential talent and when roles open. What you take away is a clearer case for broader responsibility, feedback you can ask a colleague for, and a goal to agree on with your manager.</p></details>
 <details><summary>How do I request a refund?</summary><p>Attend all three evenings and apply the material at work for three months. If it hasn’t been useful, email <a href="mailto:hello@sayantannandi.com?subject=Bootcamp%20refund%20request">hello@sayantannandi.com</a> with your booking email or payment reference for a full refund.</p></details></div></div></section>
-<section id="classroom" class="classroom dark block"><div class="wrap"><div class="classIntro"><p class="eyebrow light"><span class="rule"></span> Six-week virtual classroom</p><h2>Want <em>transformational change</em> to join the top 1%?</h2><p>Work with Sayantan over six weekends and practice his leadership framework with like-minded peers as you work toward joining the top 1% of talent in your organization.</p><p>Bring a real workplace situation to each two-hour Saturday session. Try a different approach and get personal feedback before you use it at work.</p></div><div class="programDetails"><div><h3>What you’ll practice</h3><ul class="classList"><li>Strategic and critical thinking</li><li>Speaking like a leader and building executive presence</li><li>Business storytelling and executive presentations</li><li>Influencing across teams and functions</li><li>Delegating decisions and developing managers</li><li>Managing up and reducing uncertainty</li><li>Negotiating offers and positioning yourself for senior roles</li></ul></div><div><h3>What you get in the six-week program</h3><ul class="classList benefits"><li>Personalized recommendations and feedback from Sayantan on your role and the situations you face at work.</li><li>Focused practice each weekend, with time to work through each skill in detail and apply it across your role.</li><li>Opportunities to build a network of like-minded peers across industries, plus invitations to events.</li><li>A personalized discussion guide for a promotion-readiness conversation with your manager.</li><li>Lifelong access to the session recordings, workbooks, and community.</li></ul></div></div><button type="button" class="btn light" data-open="interest" aria-haspopup="dialog" aria-controls="interest">Yes I'm interested</button></div></section></main>
+<section id="next-bootcamp" class="block next-bootcamp" aria-labelledby="next-bootcamp-heading">
+  <div class="wrap">
+    <h2 id="next-bootcamp-heading">Can’t make this month’s bootcamp?</h2>
+    <div class="next-options">
+      <div>
+        <h3>Get the next bootcamp dates</h3>
+        <p>Leave your email and I’ll let you know when the next three evenings are scheduled.</p>
+        <form id="nextBootcampForm" name="step-up-next-bootcamp" method="POST" action="/bootcamp" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="step-up-next-bootcamp">
+          <label hidden style="display:none">Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          <label for="next-bootcamp-email">Email address</label>
+          <div class="next-input"><input id="next-bootcamp-email" type="email" name="email" autocomplete="email" maxlength="254" required><button class="btn" type="submit">Email me the next dates</button></div>
+        </form>
+        <p role="status" aria-live="polite"></p>
+      </div>
+      <div>
+        <h3>Talk it through with me</h3>
+        <p>Wondering whether the bootcamp fits your situation? Bring one question about your role or your next promotion.</p>
+        <a class="next-call" href="https://calendar.app.google/ugLskU4qWjfCKry19">Book a free 20-minute call with Sayantan</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="classroom" class="classroom dark block"><div class="wrap"><div class="classIntro"><p class="eyebrow light"><span class="rule"></span> Six-week virtual classroom</p><h2>Want <em>transformational change</em> to join the top 1%?</h2><div class="class-lead"><div><p>Work with Sayantan over six weekends and practice his leadership framework with like-minded peers as you work toward joining the top 1% of talent in your organization.</p><p>Bring a real workplace situation to each two-hour Saturday session. Try a different approach and get personal feedback before you use it at work.</p></div><img loading="lazy" decoding="async" src="/assets/images/cohort/live-online-workshop-v7.webp" width="1200" height="675" alt="Illustration of Sayantan leading a virtual classroom exercise on rewriting a project update"></div></div><div class="programDetails"><div><h3>What you’ll practice</h3><ul class="classList"><li>Strategic and critical thinking</li><li>Speaking like a leader and building executive presence</li><li>Business storytelling and executive presentations</li><li>Influencing across teams and functions</li><li>Delegating decisions and developing managers</li><li>Managing up and reducing uncertainty</li><li>Negotiating offers and positioning yourself for senior roles</li></ul></div><div><h3>What you get in the six-week program</h3><ul class="classList benefits"><li>Personalized recommendations and feedback from Sayantan on your role and the situations you face at work.</li><li>Focused practice each weekend, with time to work through each skill in detail and apply it across your role.</li><li>Opportunities to build a network of like-minded peers across industries, plus invitations to events.</li><li>A personalized discussion guide for a promotion-readiness conversation with your manager.</li><li>Lifelong access to the session recordings, workbooks, and community.</li></ul></div></div><button type="button" class="btn light" data-open="interest" aria-haspopup="dialog" aria-controls="interest">Yes I'm interested</button></div></section></main>
 <footer><div class="wrap bar live-footer"><a class="brand" href="#main">Step Up<span class="branddot">.</span></a><span>with Sayantan Nandi</span><div><button data-open="terms">Terms and Conditions</button><button data-open="refund">Payment and Refund</button><button data-open="contact">Contact</button></div></div></footer>
 <dialog id="interest" aria-labelledby="interest-title"><button class="close" aria-label="Close">×</button><p class="eyebrow">Six-week virtual classroom</p><h2 id="interest-title">Tell us about yourself.</h2><p>Share a little context so Sayantan can follow up about the next group.</p><form id="interestForm" name="step-up-dec26-classroom-interest" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="step-up-dec26-classroom-interest"><label hidden style="display:none">Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label><input type="hidden" name="sn-form" value="sn-next-cohort"><label>Full name<input name="name" required maxlength="100" autocomplete="name"></label><label>Email address<input type="email" name="email" required maxlength="180" autocomplete="email"></label><label>Years of experience<input type="number" name="years" required min="0" max="65" step="0.5" inputmode="decimal"></label><label>Industry or company<input name="company" required maxlength="150" autocomplete="organization"></label><label>Why would you like to join?<textarea name="reason" rows="3" required maxlength="1200"></textarea></label><label><input required type="checkbox" style="width:auto" name="consent" value="yes"> I’d like Sayantan to email me about the six-week classroom.</label><button class="btn" type="submit">Send my interest</button></form><p id="mailStatus" role="status"></p></dialog>
 <dialog id="feedback" aria-labelledby="feedback-title"><button class="close" aria-label="Close">×</button><p class="eyebrow">Step Up bootcamp</p><h2 id="feedback-title">How were the three evenings?</h2><form id="feedbackForm" name="step-up-dec26-feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="step-up-dec26-feedback"><label hidden style="display:none">Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label><label>Which exercise will you use at work?<textarea required name="useful" rows="2" maxlength="1200"></textarea></label><label>What would you change? (optional)<textarea name="change" rows="2" maxlength="1200"></textarea></label><button class="btn" type="submit">Send feedback</button></form><p role="status"></p></dialog>
@@ -192,7 +232,7 @@ for (const dialog of document.querySelectorAll('dialog')) {
     if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) dialog.close();
   });
 }
-for (const form of document.querySelectorAll('#interestForm, #feedbackForm')) {
+for (const form of document.querySelectorAll('#interestForm, #feedbackForm, #nextBootcampForm')) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const button = form.querySelector('[type=submit]');
@@ -204,7 +244,12 @@ for (const form of document.querySelectorAll('#interestForm, #feedbackForm')) {
       if (!response.ok) throw new Error('Submission failed');
       form.reset();
       form.hidden = true;
-      status.textContent = form.id === 'interestForm' ? 'Thank you. Your interest has been received.' : 'Thank you for sharing your feedback.';
+      const confirmations = {
+        interestForm: 'Thank you. Your interest has been received.',
+        feedbackForm: 'Thank you for sharing your feedback.',
+        nextBootcampForm: 'Thanks for your interest. I’ll email you when the next bootcamp dates are set.'
+      };
+      status.textContent = confirmations[form.id];
     } catch {
       status.textContent = 'Your response could not be confirmed. Please try again.';
     } finally {button.disabled = false;}
