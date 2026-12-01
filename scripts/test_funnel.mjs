@@ -175,3 +175,17 @@ test('workshop inquiries route separately, preserve newsletter choice and keep t
     assert(!a.calls.some(c=>JSON.stringify(c.body || {}).includes('Confidential')));
   }
 });
+
+test('next bootcamp email-only signup joins only its manual dates group in live and capture modes',async()=>{
+  for(const mode of ['live','capture']) {
+    const s=new Store(), a=apiFixture();
+    const job=formJob({'sn-form':'step-up-next-bootcamp',email:'waitlist@example.com','newsletter-consent':'yes'});
+    assert.equal(job.consent,false);
+    const settings={...env,SN_FUNNEL_MODE:mode};
+    await enqueue(s,job);
+    assert.equal(await processJob(s,job,settings,a.api),'complete');
+    assert.deepEqual(a.person().groups,[{id:'205629625347343926'}]);
+    assert.equal(await processJob(s,job,settings,a.api),'duplicate');
+    assert.equal(a.person().fields.name,undefined);
+  }
+});

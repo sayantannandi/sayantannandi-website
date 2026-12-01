@@ -8,7 +8,7 @@ import {GROUP_IDS,STAGED_SOURCES,requestGroup} from './delivery-config.mjs';
 import {ocResult} from '../../../assets/oc/check-result.mjs';
 
 export const FORMS = {'sn-letter':'letter','sn-judgment':'judgment','sn-visibility':'visibility','sn-free-chapter':'free_chapter','sn-worksheets':'worksheets','sn-starting-point':'starting_point','sn-next-cohort':'next_cohort'};
-Object.assign(FORMS, {'sn-review-quiz-judgment':'judgment','sn-review-quiz-visibility':'visibility','sn-review-quiz-exit':'exit','sn-review-quiz-leadership':'leadership','sn-review-book-interest':'book_interest','sn-book-interest':'book_interest','sn-b2b-inquiry':'b2b','sn-review-coaching':'coaching','sn-review-call':'call','sn-cohort-intake':'cohort_intake','sn-oc-check':'oc_check'});
+Object.assign(FORMS, {'step-up-next-bootcamp':'next_bootcamp','sn-review-quiz-judgment':'judgment','sn-review-quiz-visibility':'visibility','sn-review-quiz-exit':'exit','sn-review-quiz-leadership':'leadership','sn-review-book-interest':'book_interest','sn-book-interest':'book_interest','sn-b2b-inquiry':'b2b','sn-review-coaching':'coaching','sn-review-call':'call','sn-cohort-intake':'cohort_intake','sn-oc-check':'oc_check'});
 export const GUIDE_IDS = ['the-update-your-vp-can-act-on','be-more-strategic','months-of-choice','passed-over-what-to-ask','say-no-without-losing-trust','capture-your-review-evidence'];
 for(const id of GUIDE_IDS) FORMS['sn-guide-'+id]='free_guide';
 export const PRODUCTS = ['course','cohort','kit_pcb','kit_rrk','kit_eh','kit_bundle','cohort_jan2027'];
@@ -26,8 +26,8 @@ export function formJob(data, now = Date.now()) {
   if(!source || data['bot-field']) return null;
   const email = validEmail(data.email);
   const name = String(data.name || '').trim();
-  if(!name || name.length > 100) throw new Error('invalid_name');
-  const consent = source === 'letter' ? data.consent === 'yes' : data['newsletter-consent'] === 'yes';
+  if((!name && source !== 'next_bootcamp') || name.length > 100) throw new Error('invalid_name');
+  const consent = source === 'letter' ? data.consent === 'yes' : source !== 'next_bootcamp' && data['newsletter-consent'] === 'yes';
   if(source === 'letter' && !consent) throw new Error('missing_consent');
   const job = {kind:'form', source, email, name, consent, created:now, consentVersion:NEW_SOURCES.includes(source)?'sn-2026-10-29':'sn-2026-09-button'};
   if(NEW_SOURCES.includes(source) && data.consent!=='yes') throw new Error('missing_consent');
@@ -183,7 +183,7 @@ export async function processJob(store,job,env,api,now=Date.now()) {
     subscriber=await api('subscribers','POST',{email:job.email,fields});
     // Capture-only mode registers the profile and fields without starting a workflow.
     // The queued job remains so normal group routing can run after activation.
-    if(env.SN_FUNNEL_MODE==='capture') {await store.setJSON('captured/'+job.id,{at:now});return 'paused';}
+    if(env.SN_FUNNEL_MODE==='capture' && job.source!=='next_bootcamp') {await store.setJSON('captured/'+job.id,{at:now});return 'paused';}
     const memberships=new Set((subscriber.groups || []).map(g=>String(g.id)));
     const join=async name=>{
       const id=group(name);

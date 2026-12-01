@@ -25,6 +25,7 @@ export const GROUP_IDS = {
   "coaching": "202806876455306844",
   "call": "202806885177361455",
   "cohort_intake": "202806893849085388",
+  "next_bootcamp": "205629625347343926",
   "next_cohort": "202806902996862787",
   "cohort_jan2027": "202806912527369620",
   "guide_the-update-your-vp-can-act-on": "202806921478014940",
